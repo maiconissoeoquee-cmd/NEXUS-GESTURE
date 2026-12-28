@@ -29,12 +29,6 @@ jobs:
       - name: Install Android SDK packages
         run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
 
-      - name: Expand uploaded project
-        run: |
-          mkdir -p _project
-          unzip -o nexus-gesture-source.zip -x 'README.md' '.github/workflows/build.yml' -d _project
-          cp -a _project/. .
-
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
         with:
